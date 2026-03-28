@@ -1,0 +1,154 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;}
+
+/*  apply a natural box layout model to all elements  */
+* { -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; }
+/* RESET (optional but helps) */
+main{
+    flex: 1;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    font-family: "Roboto", sans-serif;
+}
+
+/* HERO IMAGE */
+.hero {
+    position: relative; /* allows layering */
+}
+
+/* image */
+.hero img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+/* DARK OVERLAY */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.5); /* adjust darkness here */}
+/* text stays on top */
+.hero h1 {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: rgb(255, 255, 255);
+    font-size: 2.5rem;
+    text-align: center;
+    z-index: 1; 
+
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+
+}
+/* NAV GRID */
+nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* small */
+    gap: 10px;
+    padding: 20px;
+}
+
+
+/* BUTTON STYLE */
+nav button {
+    padding: 15px;
+    border: none;
+    background-color: #2f90ff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.25rem;
+}
+
+nav button:hover {
+    background-color: #0061c2;
+}
+
+/* VIEWER AREA */
+/* Card container */
+#myViewer section {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 20px auto;           /* center on page */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background-color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect */
+#myViewer section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Card headings */
+#myViewer h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: #4e2fff; /* match your button color */
+}
+
+/* Product image */
+#myViewer img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Paragraph info */
+#myViewer p {
+    margin: 5px 0;
+    font-size: 1rem;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+/* Features list */
+#myViewer ul {
+    padding-left: 20px;
+    margin-top: 10px;
+    color: #555;
+    font-size: 1.2rem;
+}
+
+#myViewer li {
+    margin-bottom: 5px;
+}
+
+/* Responsive adjustments */
+@media (min-width: 600px) {
+    #myViewer section {
+        max-width: 450px;
+    }
+}
+
+@media (min-width: 900px) {
+    #myViewer section {
+        max-width: 500px;
+    }
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: rgb(0, 0, 0);
+    background-color: #005cb7;
+    margin-top: 20px;
+}
